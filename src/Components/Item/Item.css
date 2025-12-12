@@ -1,4 +1,4 @@
-.item{
+/* .item{
     width:350px;
 }
 
@@ -101,4 +101,147 @@
     .item img{
         width:160px;
     }
+} */
+
+
+.item {
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item:focus,
+.item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  outline: none;
+}
+
+.item-image-link {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.item-image-link:hover img,
+.item:focus .item-image-link img {
+  transform: scale(1.07);
+  transition: transform 0.4s ease;
+}
+
+.item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.item-name {
+  margin: 12px 0 8px;
+  font-weight: 700;
+  font-size: 18px;
+  color: #222;
+  text-align: center;
+  min-height: 48px; /* keep uniform height for product names */
+}
+
+.item-prices {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: baseline;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.item-price-new {
+  color: #111;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.item-price-old {
+  color: #888;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1280px) {
+  .item {
+    width: 220px;
+    padding: 12px;
+  }
+  .item-name {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .item-price-new {
+    font-size: 18px;
+  }
+  .item-price-old {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .item {
+    width: 180px;
+    padding: 10px;
+  }
+  .item-name {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .item-price-new {
+    font-size: 16px;
+  }
+  .item-price-old {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 800px) {
+  .item {
+    width: 140px;
+    padding: 8px;
+  }
+  .item-name {
+    font-size: 13px;
+    min-height: 36px;
+  }
+  .item-price-new {
+    font-size: 14px;
+  }
+  .item-price-old {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .item {
+    width: 160px;
+    padding: 10px;
+  }
+  .item-name {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .item-price-new {
+    font-size: 16px;
+  }
+  .item-price-old {
+    font-size: 13px;
+  }
 }
