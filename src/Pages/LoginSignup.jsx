@@ -330,7 +330,6 @@ export default LoginSignup;
 
 
 */
-
 import React, { useState } from "react";
 import "./css/LoginSignup.css";
 
@@ -341,6 +340,8 @@ const LoginSignup = () => {
     email: "",
     password: "",
   });
+
+  const BASE_URL = "https://e-commerce-mernappbackend-3.onrender.com";
 
   const changeHandler = (e) => {
     setFormData({
@@ -354,7 +355,7 @@ const LoginSignup = () => {
   // ========================================
   const login = async () => {
     try {
-      const res = await fetch("http://localhost:4000/login", {
+      const res = await fetch(`${BASE_URL}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -367,11 +368,9 @@ const LoginSignup = () => {
       console.log("Login response:", data);
 
       if (data.success) {
-        // Save token and user ID
         localStorage.setItem("auth-token", data.token);
         localStorage.setItem("user-id", data.userId);
 
-        // Save cart from backend
         if (data.cartData)
           localStorage.setItem("cartItems", JSON.stringify(data.cartData));
 
@@ -390,11 +389,11 @@ const LoginSignup = () => {
   // ========================================
   const signup = async () => {
     try {
-      const res = await fetch("http://localhost:4000/signup", {
+      const res = await fetch(`${BASE_URL}/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          username: formData.username, // backend expects "username"
+          username: formData.username,
           email: formData.email,
           password: formData.password,
         }),
@@ -407,7 +406,6 @@ const LoginSignup = () => {
         localStorage.setItem("auth-token", data.token);
         localStorage.setItem("user-id", data.userId);
 
-        // empty cart
         localStorage.setItem("cartItems", JSON.stringify(data.cartData || {}));
 
         window.location.replace("/");

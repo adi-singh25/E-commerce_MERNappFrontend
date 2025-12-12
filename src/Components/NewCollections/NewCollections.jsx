@@ -35,7 +35,6 @@
 // export default NewCollections
 
 
-
 import React, { useEffect, useState } from 'react';
 import './NewCollections.css';
 import Item from '../Item/Item';
@@ -45,10 +44,12 @@ const NewCollections = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const BASE_URL = "https://e-commerce-mernappbackend-3.onrender.com";
+
   useEffect(() => {
     async function fetchCollections() {
       try {
-        const response = await fetch('http://localhost:4000/newcollections');
+        const response = await fetch(`${BASE_URL}/newcollections`);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }

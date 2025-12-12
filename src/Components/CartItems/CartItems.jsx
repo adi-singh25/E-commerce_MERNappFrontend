@@ -667,7 +667,6 @@ export default CartItems;
 // export default CartItems;
 
 
-
 import React, { useContext } from 'react';
 import './CartItems.css';
 import { ShopContext } from '../../Context/ShopContext';
@@ -676,6 +675,8 @@ import remove_icon from '../Assets/cart_cross_icon.png';
 const CartItems = () => {
   const { getTotalCartAmount, all_product, cartItems, removeFromCart } =
     useContext(ShopContext);
+
+  const BASE_URL = "https://e-commerce-mernappbackend-3.onrender.com";
 
   // ============================
   // CHECKOUT HANDLER
@@ -716,7 +717,7 @@ const CartItems = () => {
     };
 
     try {
-      const response = await fetch("http://localhost:4000/placeorder", {
+      const response = await fetch(`${BASE_URL}/placeorder`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(orderDetails),
